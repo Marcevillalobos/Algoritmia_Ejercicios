@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comprobar Año Bisiesto</title>
+    <!--TIULO: COMPROBAR UN AÑO BISIESTO
+    ENTRADA: AÑO
+    SALIDA: AÑO BISIESTO O NO BISIESTO
+    PROCESO: SABER SI EL AÑO ES BISIESTO O NO-->
+</head>
+<body>
+    <h2>Comprobar si un año es bisiesto</h2>
+    <input type="number" id="anio" placeholder="Introduce un año">
+    <button onclick="comprobarBisiesto()">Comprobar</button>
+    <p id="resultado"></p>
+
+    <script>
+        function comprobarBisiesto() {
+            const anio = parseInt(document.getElementById('anio').value);
+            let mensaje = '';
+            if (isNaN(anio)) {
+                mensaje = 'Por favor, introduce un año válido.';
+            } else if ((anio % 4 === 0 && anio % 100 !== 0) || (anio % 400 === 0)) {
+                mensaje = anio + ' es un año bisiesto.';
+            } else {
+                mensaje = anio + ' no es un año bisiesto.';
+            }
+            document.getElementById('resultado').textContent = mensaje;
+        }
+    </script>
+</body>
+</html>
